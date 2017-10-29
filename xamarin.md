@@ -14,3 +14,8 @@ error occured
 start xcode
 
     in the first time, xcode install components.
+
+rebuild in xamarin studio
+
+    iOS simulator started!
+    when you exit iOS sim, you shutdown iOS.
