@@ -1,51 +1,47 @@
-# xamarin
+# Xamarin
 
-start from new MacBook
+新品のまっさらなMacBookから始める、はじめてのXamarin
 
-# install
+# インストール作業
 
-install xcode from app store, and xamarin studio from xamarin pages.
+AppStoreからxcodeをインストールし、XamarinのページからXamarin Studioをインストールする。
 
-# helloxamarin
+# helloxamarinプロジェクトの実行
 
-create new xamarin.forms project
+Xamarin.formsの新規プロジェクトを作成する。
 
-## first build
+## ビルド成功までの試行錯誤
 
 ### iOS simulator
 
-error occured
+iOS simulatorを起動しようとすると、初回ビルド時は以下のエラーが発生。
 
     There was problem parsing the XML in this document
     System.NotSupportedException: Could not parse xml ---> System.Reflection.TargetInovactionException: ....
 
-start xcode
+xcodeを一度起動するとコンポーネントのインストールが走るので再度simulator起動・・
 
-    in the first time, xcode install components.
-
-rebuild in xamarin studio
-
-    iOS simulator started!
-    when you exit iOS sim, you shutdown iOS.
+無事にiOS simulatorが起動した！simulatorを停止するときはiOSをシャットダウンする。
 
 ### Droid simulator
 
-3 error occured in R.java.
+Android simulatorを起動しようとすると、初回ビルド時にR.javaに関する3つのerrorが発生した。
 
     <identifier> not found ...
 
-update package in helloxamarin.Droid then error was changed.
+ソリューションエクスプローラからhelloxamarin.Droidプロジェクトのパッケージ更新をしたところ、エラーが変化。
 
     Found conflicts between different versions of the same dependent assembly that could not be resolved. ...(MSB3277)
     1: error: Error retrieving parent for item: ....(APT0000) in styles.xml
     ..... many APT0000 errors in styles.xml
 
-delete folders ./.local/shared/Xamarin without zips, but no changes.
+Cacheが悪さをしてこのエラーが発生するという情報があったため ./.local/shared/Xamarin フォルダを zips を除いて削除したが、変化なし。
 
-install Android SDK Platform(after Android 4.1) and Android SDK Build tool(after 23.0.1), but no changes.
+必要な Android SDK がインストールされていない場合にこのエラーが発生するという情報があったため、ユーザ設定のSDKから
+Android SDK Platform(Android 4.1以降)、Android SDK Build tool(23.0.1以降)をインストールするも変化なし。
 
-create native Android project. ref. http://tech-tokyobay.manju.tokyo/archives/563
+Androidのみのプロジェクトを作成してビルドするとなぜか直ったという情報があったため、
+新規のAndroidプロジェクトを作成してシミュレータを起動するとパッケージ更新が始まった。
+ref. http://tech-tokyobay.manju.tokyo/archives/563
 
-    in the first time, updating packages started.
-
-error occured in R.java( identifer not found )....
+が、このAndroidプロジェクトでもR.javaの当初のエラーが再発した。
