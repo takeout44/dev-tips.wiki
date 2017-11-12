@@ -1,4 +1,4 @@
-Welcome to the dev-tips wiki!
+Welcome to the dev-tips wiki!  
 言語や開発ツールに関する個人的Tipsを書いていきます。
 
 # 言語
