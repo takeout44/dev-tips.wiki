@@ -2,9 +2,22 @@
 
 新品のまっさらなMacBookから始める、はじめてのXamarin
 
-# インストール作業
+# インストール作業（再インストール時＠2017/11/12）
+
+日本語情報は最新版じゃないのもあるだろうが、失敗したので信じるべきはMS公式。（ja-jpでも英語なので英語しかなさそう？）
+https://docs.microsoft.com/en-us/visualstudio/mac/installation
+https://docs.microsoft.com/ja-jp/visualstudio/mac/installation
+
+ここに日本語で書いていきますが、あくまで2017/11時点情報です。
+MS公式を信じることをオススメします！！
+（私はモジュール依存関係らしきエラーが解消できず失敗したので）
+
+がんばろう。
+
+# インストール作業（失敗談）
 
 AppStoreからxcodeをインストールし、XamarinのページからXamarin Studioをインストールする。
+（検索上位にいた適当な日本語ページを見ながら）
 
 # helloxamarinプロジェクトの実行
 
@@ -48,6 +61,7 @@ ref. http://tech-tokyobay.manju.tokyo/archives/563
 パッケージ更新することでvalues-v14.xmlに対するAPT0000エラーととなった。
 
 このvalues-v14.xmlに対するエラーは、明確にAndroid SDK不足らしい。
+API14はAndroid4.0向けのバージョンなので惜しい。。
 ref. http://www.nuits.jp/entry/2016/04/07/215641
 
 他でもAndroid SDKを一度全て削除してからインストールするといいよ、という情報もあったため
@@ -57,8 +71,10 @@ ref. https://qiita.com/Nuits/items/055c36df0ef178c4769c
 上記の過程で、Android SDKを全て削除した状態でVisual Studioを再起動すると、
 MonoFrameworkの最新版を入れろというエラーが発生。インストール実施。
 
-SDKマネージャから再インストールしようとしたところ、Android SDK がないからパスを選択しろと言われるが、
+XamarinのSDKマネージャから再インストールしようとしたところ、Android SDK がないからパスを選択しろと言われるが、
 SDKはないので選択できるものはない。。
 
 手動でAndroid SDKをインストールしようとするも、そちらもSDK ManagerがGUIで起動できない。
-もうひどすぎるので全て再インストールする！！
+SDK Managerをコマンドラインで実行すれば動作はしそうであるが、、
+
+もう継ぎ接ぎでひどすぎるので全て再インストールする！！
