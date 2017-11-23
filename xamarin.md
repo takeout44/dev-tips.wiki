@@ -1,6 +1,6 @@
 # Xamarin
 
-新品のまっさらなMacBookから始める、はじめてのXamarin
+まっさらなMacBookから始める、はじめてのXamarin
 
 # インストール作業（再インストール時＠2017/11/12）
 
@@ -12,7 +12,39 @@ https://docs.microsoft.com/ja-jp/visualstudio/mac/installation
 MS公式を信じることをオススメします！！  
 （私はモジュール依存関係らしきエラーが解消できず失敗したので）
 
-がんばろう。
+ということでインストールしましたが、同じくR.javaのエラーが発生。
+しかも今度はパッケージの更新まで失敗する。
+
+ビルド時のエラーログを見てみると・・
+
+    Target _CompileJava:
+    /usr/bin/javac -J-Dfile.encoding=UTF8 -d obj/Debug/android/bin/classes -classpath /Library/Frameworks/Mono.framework/External/xbuild-frameworks/MonoAndroid/v7.1/mono.android.jar:obj/Debug/__library_projects__/FormsViewGroup/library_project_imports/formsviewgroup.jar:obj/Debug/__library_projects__/Xamarin.Android.Support.Animated.Vector.Drawable/library_project_imports/bin/classes.jar:obj/Debug/__library_projects__/Xamarin.Android.Support.Compat/library_project_imports/bin/classes.jar:obj/Debug/__library_projects__/Xamarin.Android.Support.Core.UI/library_project_imports/bin/classes.jar:obj/Debug/__library_projects__/Xamarin.Android.Support.Core.Utils/library_project_imports/bin/classes.jar:obj/Debug/__library_projects__/Xamarin.Android.Support.Design/library_project_imports/bin/classes.jar:obj/Debug/__library_projects__/Xamarin.Android.Support.Fragment/library_project_imports/bin/classes.jar:obj/Debug/__library_projects__/Xamarin.Android.Support.Media.Compat/library_project_imports/bin/classes.jar:obj/Debug/__library_projects__/Xamarin.Android.Support.Transition/library_project_imports/bin/classes.jar:obj/Debug/__library_projects__/Xamarin.Android.Support.Vector.Drawable/library_project_imports/bin/classes.jar:obj/Debug/__library_projects__/Xamarin.Android.Support.v4/library_project_imports/bin/classes.jar:obj/Debug/__library_projects__/Xamarin.Android.Support.v7.AppCompat/library_project_imports/bin/classes.jar:obj/Debug/__library_projects__/Xamarin.Android.Support.v7.CardView/library_project_imports/bin/classes.jar:obj/Debug/__library_projects__/Xamarin.Android.Support.v7.MediaRouter/library_project_imports/bin/classes.jar:obj/Debug/__library_projects__/Xamarin.Android.Support.v7.Palette/library_project_imports/bin/classes.jar:obj/Debug/__library_projects__/Xamarin.Android.Support.v7.RecyclerView/library_project_imports/bin/classes.jar:obj/Debug/__library_projects__/Xamarin.Android.Support.Annotations/library_project_imports/support-annotations.jar -bootclasspath /Users/takeuchiyoshitaka/Library/Developer/Xamarin/android-sdk-macosx/platforms/android-25/android.jar -encoding UTF-8 "@/var/folders/ky/nt6_g96s65gfmhy4yqt6fyvm0000gp/T/tmp2234646d.tmp" 
+    obj/Debug/android/src/private/takeout44/click/R.java:8: エラー: <identifier>がありません
+    package private.takeout44.click;
+           ^
+    obj/Debug/android/src/private/takeout44/click/R.java:8: エラー: class、interfaceまたはenumがありません
+    package private.takeout44.click;
+                   ^
+    obj/Debug/android/src/private/takeout44/click/R.java:8: エラー: class、interfaceまたはenumがありません
+    package private.takeout44.click;
+                    ^
+    エラー3個
+    obj/Debug/android/src/private/takeout44/click/R.java(8,8): javac error :  エラー: <identifier>がありません
+    obj/Debug/android/src/private/takeout44/click/R.java(8,8): javac error : package private.takeout44.click;
+    obj/Debug/android/src/private/takeout44/click/R.java(8,8): javac error : 
+    obj/Debug/android/src/private/takeout44/click/R.java(8,16): javac error :  エラー: class、interfaceまたはenumがありません
+    obj/Debug/android/src/private/takeout44/click/R.java(8,16): javac error : package private.takeout44.click;
+    obj/Debug/android/src/private/takeout44/click/R.java(8,16): javac error : 
+    obj/Debug/android/src/private/takeout44/click/R.java(8,17): javac error :  エラー: class、interfaceまたはenumがありません
+    obj/Debug/android/src/private/takeout44/click/R.java(8,17): javac error : package private.takeout44.click;
+    obj/Debug/android/src/private/takeout44/click/R.java(8,17): javac error : エラー3個
+    obj/Debug/android/src/private/takeout44/click/R.java(8,17): javac error : 
+    Done building target "_CompileJava" in project "Click.Droid.csproj" -- FAILED.
+
+衝撃のエラー内容です。あっている気がするけど、javaお勉強しないとかなあ。
+
+このpackage文をコメントアウトしたらビルドは成功。Droid Simulatorが起動した。
+うーん、逆になぜなくても通るのだ・・
 
 # インストール作業（失敗談）
 
