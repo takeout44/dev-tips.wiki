@@ -9,12 +9,26 @@ Pythonのライブラリ群を使ったバックエンドのお試しで、フ�
 * Git: brew install gitでインストール
 * Ruby: ついでにアップデートしようとbrew install rubyして/usr/binにリンク貼ろうとしたら"Operation not permitted"が出て以下が必要だった
 * System Integrity Protection無効化: https://qiita.com/mym/items/90bf9f0a6417bd785bb0
-* OpenSSL: pipで使うのでbrew install opensssl -> brew unlink openssl && brew link openssl --forceでリンク上書きまで。
+* OpenSSL: pipで使うのでbrew install opensssl -> なぜか/usr/local/opt/openssl出来なかったので自前でリンク作成。brew link opensslは出来ないので後述
 
 ### Python
+これ、かなりハマりました。  
+MacOS新しい、HomeBrewからOpenSSLへのリンクが張れない、PyEnvいらない、という条件のインストール手順は結局見つからなかった。。
 * python: python -V（大文字） すると標準の2系がいますね
-* pip: sudo easy_install pipでインストール。2系使う気はないけど。
-* python3: brew install python3でインストール。pip3 install --upgrade pipでpipをアップデート。お勉強兼ねてなのでAnacondaはなしで。
+* pip: sudo easy_install pipでインストール。2系は使う気ないけど入れてしまったから放置。
+* python3: CFLAGS="-I$(brew --prefix openssl)/include" LDFLAGS="-L$(brew --prefix openssl)/lib" brew install python3でインストール。このCFLAGSとLDFLAGSの設定がHomebrewでリンク張れない対策。PyEnv特にいらないし、お勉強兼ねてなのでAnacondaもなしで直接。
+* pip3: ip3 install --upgrade pip setuptools wheelでアップデート。python3のインストールログに叩けと書いてあるし。
+
+### venv/virtualenvの作成
+bashの場合です。
+* venvのルートディレクトリ作成: 私はホーム下にPython3Envを作成
+* venv作成: python3 -m venv [環境名称]
+* venv起動: source [環境パス]/bin/activateで仮想環境に入る。ターミナルの頭に環境名称が出ます。
+* venv停止: deactivateで抜けます
+
+### flaskのお試し
+* flaskのインストール: pip install flaskでOK
+* 入門サイト見ながらpython ~.pyで起動してブラウザからlocalhostの5000ポートにアクセスすれば参照可能。大丈夫そう。
 
 ### Atomのインストール
 そのうち独立させた方がいいけどとりあえず。
