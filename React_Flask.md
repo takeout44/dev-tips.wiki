@@ -17,7 +17,7 @@ MacOS新しい、HomeBrewからOpenSSLへのリンクが張れない、PyEnvい�
 * python: python -V（大文字） すると標準の2系がいますね
 * pip: sudo easy_install pipでインストール。2系は使う気ないけど入れてしまったから放置。
 * python3: CFLAGS="-I$(brew --prefix openssl)/include" LDFLAGS="-L$(brew --prefix openssl)/lib" brew install python3でインストール。このCFLAGSとLDFLAGSの設定がHomebrewでリンク張れない対策。PyEnv特にいらないし、お勉強兼ねてなのでAnacondaもなしで直接。
-* pip3: ip3 install --upgrade pip setuptools wheelでアップデート。python3のインストールログに叩けと書いてあるし。
+* pip3: pip3 install --upgrade pip setuptools wheelでアップデート。python3のインストールログに叩けと書いてあるし。
 
 ### venv/virtualenvの作成
 bashの場合です。
@@ -39,4 +39,19 @@ bashの場合です。
 * japanese-menu: メニューと設定の日本語化
 * goto-definition: Option+Cmd+Enterで定義に飛ぶ
 
-### iTerm
+## YEOMAN
+
+### nodebrew
+https://qiita.com/masaki7555/items/331c7c50f0355a75905f  
+ぼくはbashしかほぼ使ってないので、~/.bash_profileに追記してiTerm再起動  
+
+### install
+npm install -g grunt-cli bower yo generator-angular-flask  
+nodeのバージョンが新しいと、どうやら一気に指定しないといけないらしい。これもかなりハマった。
+
+## yo
+環境を作りたいディレクトリで以下を実行  
+yo angular-flask  
+./install.sh  
+だけでいいはずが、死ぬほどエラーが出る。結局これも諦めるというしょーもない感じ。  
+本質分かろうとしないと進まないけど、走り出しでここまりハマりたくない。。
