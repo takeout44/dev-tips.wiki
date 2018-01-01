@@ -42,22 +42,31 @@ bashの場合です。
 ## Angular+Flaskに軌道修正
 
 ### YOEMAN
-まずは nodebrew  
+
+どうやらYOEMANを用いて環境構築＋テンプレートページをgenerateするのが今風らしい。  
+
+* まずは nodebrew  
 https://qiita.com/masaki7555/items/331c7c50f0355a75905f  
 ぼくはbashしかほぼ使ってないので、~/.bash_profileに追記してiTerm再起動  
-  
-generator の install  
+
+* generator の install  
 npm install -g grunt-cli bower yo generator-angular-flask  
 nodeのバージョンが新しいと、どうやら一気に指定しないといけないらしい。これもかなりハマった。  
 
-yo の実行  
+* yo の実行  
 環境を作りたいディレクトリで以下を実行  
 yo angular-flask  
 ./install.sh  
-だけでいいはずが、死ぬほどエラーが出る。結局これも諦めるというしょーもない感じ。  
+  
+以上だけでいいはずが、死ぬほどエラーが出る。結局これも諦めるというしょーもない感じ。  
 本質分かろうとしないと進まないけど、走り出しでここまりハマりたくない。。
 
 ### angularJS-flask
-ここからCloneしてお試し起動  
+
+angular flask で検索している中で見つけたもの。  
+どうやら angular-flask が古いのでその後継としてイマドキのバージョンで動くようにしてくれているらしい。  
+
+* ローカルにCloneしてお試し起動  
 https://github.com/lucksd356/angularJS-flask  
 無事にトップページは起動したのでOK。これを編集していくことにする。  
+wsgiref のインストールだけ、print関数の挙動がPython2系じゃないといけないらしく、 pip2.7 install で個別に。  
