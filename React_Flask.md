@@ -70,3 +70,7 @@ angular flask で検索している中で見つけたもの。
 https://github.com/lucksd356/angularJS-flask  
 無事にトップページは起動したのでOK。これを編集していくことにする。  
 wsgiref のインストールだけ、print関数の挙動がPython2系じゃないといけないらしく、 pip2.7 install で個別に。  
+
+* テストDB生成とテストデータ投入
+readme通りに実行すると、python3からprint分を括弧で囲う文法になったことでエラーが発生。  
+print "" みたいなのを全て print("") に変更してエラーなくなった！  
